@@ -1,0 +1,33 @@
+ <nav class="nav">
+    <div class="container nav-inner">
+      <a routerLink="/" class="brand">
+        <span>🎂</span>
+        <span class="brand-name">Zaika<em>Cakes</em></span>
+      </a>
+      <button class="burger" (click)="open.set(!open())">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="links" [class.open]="open()">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="open.set(false)">Home</a></li>
+        <li><a routerLink="/cakes" routerLinkActive="active" (click)="open.set(false)">Our Cakes</a></li>
+        @if(auth.isOwner()){
+          <li><a routerLink="/owner" routerLinkActive="active" (click)="open.set(false)">Dashboard</a></li>
+        }
+        @if(auth.isBuyer()){
+          <li><a routerLink="/cart" routerLinkActive="active" class="cart-lnk" (click)="open.set(false)">
+            Cart @if(cart.count()>0){<span class="dot">{{cart.count()}}</span>}
+          </a></li>
+          <li><a routerLink="/orders" routerLinkActive="active" (click)="open.set(false)">My Orders</a></li>
+        }
+        @if(auth.isLoggedIn()){
+          <li class="user-row">
+            <span class="uname">👤 {{auth.user()?.name}}</span>
+            <button class="btn btn-outline btn-sm" (click)="auth.logout();open.set(false)">Logout</button>
+          </li>
+        } @else {
+          <li><a routerLink="/login" class="btn btn-primary btn-sm" (click)="open.set(false)">Login</a></li>
+          <li><a routerLink="/register" class="btn btn-rose btn-sm" (click)="open.set(false)">Register</a></li>
+        }
+      </ul>
+    </div>
+  </nav>

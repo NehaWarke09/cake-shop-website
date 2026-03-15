@@ -1,0 +1,81 @@
+ /* Slider panel */
+.slide-panel {
+  position: fixed;
+  top: 6%;
+  right: -450px; /* hidden initially */
+  width: 50%;
+  max-width: 90%;
+  height: 100%;
+  background: var(--warm);
+  border-left: 1px solid var(--border);
+  padding: 24px;
+  box-shadow: -6px 0 32px rgba(0,0,0,0.12);
+  overflow-y: auto;
+  transition: right 0.3s ease;
+  z-index: 999;
+}
+
+.slide-panel.open {
+  right: 0; /* slide in */
+}
+
+.slide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.slide-header h3 { font-size: 1.2rem; }
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--brown);
+  transition: color 0.2s;
+}
+.close-btn:hover { color: var(--rose-d); }
+
+.slide-body { display: flex; flex-direction: column; gap: 16px; }
+    .dh{display:flex;align-items:center;justify-content:space-between;padding:34px 0 28px;flex-wrap:wrap;gap:16px}
+    .dh h1{font-size:2rem}
+    .tabs{display:flex;gap:8px}
+    .tab{padding:9px 22px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--brown);font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+    .tab.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+    .tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+    .tb h2{font-size:1.4rem}
+    /* form */
+    .fp{background:var(--warm);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:28px}
+    .fp h3{font-size:1.2rem;margin-bottom:18px}
+    .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .dz{border:2px dashed var(--border);border-radius:12px;min-height:90px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+    .dz:hover{border-color:var(--rose)}
+    .dh2{color:var(--muted);font-size:.88rem}
+    .iprev{max-height:130px;max-width:100%;border-radius:8px;object-fit:cover}
+    .fa{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+    /* table */
+    .tw{overflow-x:auto;border-radius:14px;border:1px solid var(--border);margin-bottom:40px}
+    .dt{width:100%;border-collapse:collapse;background:var(--warm)}
+    .dt th{background:var(--cream);padding:12px 14px;text-align:left;font-size:.77rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--border)}
+    .dt td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+    .dt tr:last-child td{border-bottom:none}
+    .ti{width:52px;height:52px;border-radius:8px;object-fit:cover}
+    .tn{font-weight:600;font-size:.9rem;color:var(--brown)}.td2{font-size:.77rem;color:var(--muted);margin-top:2px}
+    .chip{background:var(--cream);color:var(--brown);padding:3px 9px;border-radius:10px;font-size:.73rem;font-weight:600;border:1px solid var(--border)}
+    .tp{font-family:'Playfair Display',serif;font-weight:700;color:var(--rose-d)}
+    .ar{display:flex;gap:6px}
+    /* orders */
+    .ostats{display:flex;gap:18px;font-size:.86rem;color:var(--muted);flex-wrap:wrap}
+    .oc{background:var(--warm);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px}
+    .oh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+    .ol{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .or{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .oid{font-weight:700;color:var(--brown)}.buyer{font-size:.8rem;color:var(--muted)}
+    .odate{font-size:.82rem;color:var(--muted)}
+    .oprice{font-family:'Playfair Display',serif;font-weight:700;color:var(--rose-d)}
+    .ssel{padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.82rem;background:#fff;cursor:pointer;outline:none;font-family:'DM Sans',sans-serif}
+    .ois{border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+    .oi{display:flex;gap:10px;font-size:.87rem}.oin{flex:1}.oiq{color:var(--muted)}.oip{font-weight:600;min-width:68px;text-align:right}
+    @media(max-width:600px){.fg{grid-template-columns:1fr}}

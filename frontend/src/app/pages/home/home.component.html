@@ -1,0 +1,68 @@
+<!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="htag">✦ Handcrafted with Love</span>
+        <h1>Every Cake Tells<br>a <em>Sweet Story</em></h1>
+        <p>Artisan cakes baked fresh daily with the finest ingredients. From intimate celebrations to grand occasions.</p>
+        <div class="hbtns">
+          <a routerLink="/cakes" class="btn btn-primary">Explore Our Cakes</a>
+          @if(!auth.isLoggedIn()){<a routerLink="/register" class="btn btn-outline">Join Us</a>}
+        </div>
+      </div>
+      <div class="hero-vis">
+        <div class="hcake">🎂</div>
+        <div class="pill p1">✦ Fresh Daily</div>
+        <div class="pill p2">🌿 Natural Ingredients</div>
+        <div class="pill p3">⭐ Artisan Made</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="feats">
+    <div class="container feat-grid">
+      @for(f of features;track f.icon){
+        <div class="feat-card">
+          <span class="ficon">{{f.icon}}</span>
+          <h3>{{f.title}}</h3>
+          <p>{{f.desc}}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Signature</span>
+        <h2>Featured Creations</h2>
+        <div class="divider"></div>
+        <p class="section-sub">A taste of what awaits — our most beloved cakes</p>
+      </div>
+      @if(loading){<div class="spinner"></div>}
+      @else if(list.length===0){
+        <div class="empty-state"><span class="icon">🎂</span><h3>No products yet</h3><p>Check back soon!</p></div>
+      } @else {
+        <div class="product-grid fade-in">
+          @for(p of list;track p.id){<app-product-card [product]="p" (add)="onAdd($event)"/>}
+        </div>
+        <div style="text-align:center;margin-top:36px">
+          <a routerLink="/cakes" class="btn btn-outline">View All Cakes →</a>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="fi"><span>🎂</span><div><div class="fn">Zaika Cakes</div><div class="ft">Sweet moments, beautifully crafted</div></div></div>
+      <div class="flinks">
+        <a routerLink="/">Home</a><a routerLink="/cakes">Cakes</a>
+        @if(!auth.isLoggedIn()){<a routerLink="/login">Login</a><a routerLink="/register">Register</a>}
+      </div>
+      <div class="fc">© 2026 Zaika Cakes. All rights reserved.</div>
+    </div>
+  </footer>

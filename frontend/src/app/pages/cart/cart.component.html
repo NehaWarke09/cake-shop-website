@@ -1,0 +1,59 @@
+ <div class="page-wrap">
+    <div class="container">
+      <div class="section-header" style="padding-top:8px">
+        <h1 style="font-size:2.2rem">Your Cart</h1><div class="divider"></div>
+      </div>
+      @if(cart.items().length===0){
+        <div class="empty-state"><span class="icon">🛒</span><h3>Your cart is empty</h3><p>Browse our delicious cakes!</p>
+          <a routerLink="/cakes" class="btn btn-primary">Browse Cakes</a></div>
+      } @else {
+        <div class="layout">
+          <div class="col">
+            @for(item of cart.items();track item.product.id){
+              <div class="row fade-in">
+                <img [src]="item.product.image_url||ph" [alt]="item.product.name" class="img" (error)="onErr($event)"/>
+                <div class="iinfo"><div class="iname">{{item.product.name}}</div><div class="iup">₹{{item.product.price|number:'1.2-2'}} each</div></div>
+                <div class="qty"><button (click)="cart.updateQty(item.product.id,item.quantity-1)">−</button><span>{{item.quantity}}</span><button (click)="cart.updateQty(item.product.id,item.quantity+1)">+</button></div>
+                <div class="sub">₹{{(item.product.price*item.quantity)|number:'1.2-2'}}</div>
+                <button class="rm" (click)="cart.remove(item.product.id)">✕</button>
+              </div>
+            }
+            <div class="acts">
+              <button class="btn btn-outline btn-sm" (click)="cart.clear()">Clear Cart</button>
+              <a routerLink="/cakes" class="btn btn-outline btn-sm">Continue Shopping</a>
+            </div>
+          </div>
+          <div class="summary">
+            <h3 class="st">Order Summary</h3>
+            @for(item of cart.items();track item.product.id){
+              <div class="sr"><span>{{item.product.name}} ×{{item.quantity}}</span><span>₹{{(item.product.price*item.quantity)|number:'1.2-2'}}</span></div>
+            }
+            <div class="sd"></div>
+            <div class="sr stot"><span>Total</span><span>₹{{cart.total()|number:'1.2-2'}}</span></div>
+            @if(err){<div class="alert alert-error" style="margin-top:14px">{{err}}</div>}
+            @if(ok){<div class="alert alert-success" style="margin-top:14px">{{ok}}</div>}
+ <!-- Special Instructions textarea -->
+  <div *ngIf="showSpecialInput" style="margin:12px 0;">
+    <textarea
+      placeholder="Special Instructions (e.g., Write Happy Birthday on cake)"
+      [(ngModel)]="specialInstructions"
+      class="form-control"
+      rows="2"
+      style="width:100%; padding:8px; font-size:14px"
+    ></textarea>
+  </div>
+
+  <button class="btn btn-primary"
+          style="width:100%;justify-content:center;margin-top:18px"
+          [disabled]="placing"
+          (click)="placeOrder()">
+    {{showSpecialInput ? (placing ? 'Placing Order...' : '✓ Place Order') : '✓ Place Order'}}
+  </button>
+            <!-- <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:18px" [disabled]="placing" (click)="placeOrder()">
+              {{placing?'Placing Order...':'✓ Place Order'}}
+            </button> -->
+          </div>
+        </div>
+      }
+    </div>
+  </div>

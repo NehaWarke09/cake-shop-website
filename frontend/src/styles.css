@@ -1,0 +1,86 @@
+:root {
+  --cream:   #FDF6EC;
+  --warm:    #FEFAF4;
+  --rose:    #E8A598;
+  --rose-d:  #C97B6C;
+  --brown:   #5C3D2E;
+  --brown-l: #8B6355;
+  --gold:    #D4A853;
+  --dark:    #2C2218;
+  --text:    #3D2B1F;
+  --muted:   #8B7355;
+  --border:  #E8D9C8;
+  --shadow:  rgba(92,61,46,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--brown)}
+a{text-decoration:none;color:inherit}
+
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.page-wrap{padding:36px 0 60px;min-height:calc(100vh - 68px)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;transition:all .22s;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary{background:var(--brown);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--dark);transform:translateY(-1px);box-shadow:0 6px 20px var(--shadow)}
+.btn-outline{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+.btn-outline:hover:not(:disabled){background:var(--brown);color:#fff}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-rose:hover:not(:disabled){background:var(--rose-d)}
+.btn-danger{background:#dc3545;color:#fff}
+.btn-danger:hover:not(:disabled){background:#b02a37}
+.btn-sm{padding:7px 16px;font-size:.82rem}
+
+/* Forms */
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:500;margin-bottom:7px;color:var(--brown);font-size:.88rem}
+.form-control{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;background:#fff;color:var(--text);transition:border-color .2s;outline:none}
+.form-control:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,165,152,.18)}
+textarea.form-control{resize:vertical}
+
+/* Alerts */
+.alert{padding:12px 18px;border-radius:10px;margin-bottom:14px;font-size:.88rem}
+.alert-error{background:#fdecea;color:#c0392b;border:1px solid #f5c6cb}
+.alert-success{background:#eafaf1;color:#1e8449;border:1px solid #a9dfbf}
+
+/* Spinner */
+.spinner{width:38px;height:38px;border:3px solid var(--border);border-top-color:var(--rose);border-radius:50%;animation:spin .7s linear infinite;margin:48px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Badges */
+.badge{display:inline-block;padding:3px 11px;border-radius:16px;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.badge-pending{background:#FFF3CD;color:#856404}
+.badge-preparing{background:#CCE5FF;color:#004085}
+.badge-delivered{background:#D4EDDA;color:#155724}
+
+/* Section header */
+.section-header{text-align:center;margin-bottom:40px}
+.section-tag{display:block;font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rose-d);margin-bottom:8px}
+.section-header h2{font-size:2rem;margin-bottom:10px}
+.divider{width:52px;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:4px;margin:10px auto}
+.section-sub{color:var(--muted);font-size:.95rem}
+
+/* Grid */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:24px}
+
+/* Empty */
+.empty-state{text-align:center;padding:64px 20px}
+.empty-state .icon{font-size:3.6rem;display:block;margin-bottom:16px}
+.empty-state h3{font-size:1.4rem;margin-bottom:8px}
+.empty-state p{color:var(--muted);margin-bottom:22px}
+
+/* Toast */
+.toast-wrap{position:fixed;bottom:28px;right:28px;z-index:9999}
+.toast-msg{background:var(--brown);color:#fff;padding:12px 22px;border-radius:12px;font-size:.88rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Animations */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.fade-in{animation:fadeInUp .45s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}

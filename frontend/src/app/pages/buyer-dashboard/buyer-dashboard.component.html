@@ -1,0 +1,44 @@
+<div class="page-wrap">
+    <div class="container">
+      <div class="dh">
+        <div><h1>My Dashboard</h1><p class="sub">Welcome back, <strong>{{auth.user()?.name}}</strong></p></div>
+        <a routerLink="/cakes" class="btn btn-primary">Shop More Cakes</a>
+      </div>
+      <!-- <div class="dh">
+  <div>
+    <h1>My Dashboard</h1>
+    <p class="sub">Welcome back, <strong>{{auth.user()?.name}}</strong></p>
+  </div>
+
+  <div style="display:flex;gap:10px;">
+    <a routerLink="/cakes" class="btn btn-primary">Shop More Cakes</a>
+    <a routerLink="/cart" class="btn btn-outline">🛒 View Cart</a>
+  </div>
+</div> -->
+      <div class="stats">
+        @for(s of statCards;track s.label){
+          <div class="sc"><span class="si">{{s.icon}}</span><div class="sn">{{s.val()}}</div><div class="sl">{{s.label}}</div></div>
+        }
+      </div>
+      <h2 style="margin-bottom:18px">Order History</h2>
+      @if(loading){<div class="spinner"></div>}
+      @else if(orders.length===0){
+        <div class="empty-state"><span class="icon">🍰</span><h3>No orders yet</h3><p>Start ordering!</p>
+          <a routerLink="/cakes" class="btn btn-primary">Browse Cakes</a></div>
+      } @else {
+        @for(o of orders;track o.id){
+          <div class="oc fade-in">
+            <div class="oh">
+              <div class="ol"><span class="oid">#{{o.id}}</span><span class="badge badge-{{o.status.toLowerCase()}}">{{o.status}}</span></div>
+              <div class="or"><span class="od">{{o.created_at|date:'mediumDate'}}</span><span class="op">₹{{o.total_price|number:'1.2-2'}}</span></div>
+            </div>
+            <div class="ois">
+              @for(i of o.items;track i.product_id){
+                <div class="oi"><span class="oin">{{i.product_name}}</span><span class="oiq">×{{i.quantity}}</span><span class="oip">₹{{(i.price*i.quantity)|number:'1.2-2'}}</span></div>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>

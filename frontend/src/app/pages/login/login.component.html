@@ -1,0 +1,18 @@
+  <div class="ap">
+    <div class="ac">
+      <div class="al">🎂</div>
+      <h1 class="at">Welcome Back</h1>
+      <p class="as">Sign in to your account</p>
+      @if(err){<div class="alert alert-error">{{err}}</div>}
+      <div class="form-group"><label>Email</label>
+        <input type="email" class="form-control" [(ngModel)]="email" placeholder="Enter email here"/>
+      </div>
+      <div class="form-group"><label>Password</label>
+        <input type="password" class="form-control" [(ngModel)]="pass" placeholder="••••••••" (keyup.enter)="submit()"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" [disabled]="loading" (click)="submit()">
+        {{loading?'Signing in...':'Sign In'}}
+      </button>
+      <p class="alink">No account? <a routerLink="/register">Register here</a></p>
+    </div>
+  </div>

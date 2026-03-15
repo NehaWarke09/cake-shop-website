@@ -1,0 +1,34 @@
+<div class="page-wrap">
+    <div class="container">
+      <a routerLink="/cakes" class="back">← Back to Cakes</a>
+      @if(loading){<div class="spinner"></div>}
+      @else if(error){<div class="alert alert-error">{{error}}</div>}
+      @else if(p){
+        <div class="grid fade-in">
+          <div class="iw">
+            <img [src]="p.image_url||ph" [alt]="p.name" class="di" (error)="onErr($event)"/>
+            <span class="ctag">{{p.category}}</span>
+          </div>
+          <div class="info">
+            <h1>{{p.name}}</h1>
+            <div class="price">₹{{p.price|number:'1.2-2'}}</div>
+            <div class="divider" style="margin:16px 0"></div>
+            <p class="desc">{{p.description}}</p>
+            <div class="feats">
+              <div class="f">🥚 Free-range eggs</div><div class="f">🌾 Premium flour</div>
+              <div class="f">🎨 Handcrafted daily</div><div class="f">📦 Gift packaging</div>
+            </div>
+
+<div class="arow"> 
+           <div class="qty">
+  <button (click)="decrement()">−</button>
+  <span>{{qty}}</span>
+  <button (click)="increment()">+</button>
+</div> <button class="btn btn-primary" style="flex:1;justify-content:center" (click)="addCart()">🛒 Add to Cart</button>
+ </div>
+            @if(added){<div class="alert alert-success">Added ×{{qty}} to cart! 🎂</div>}
+          </div>
+        </div>
+      }
+    </div>
+  </div>

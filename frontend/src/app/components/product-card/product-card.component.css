@@ -1,0 +1,12 @@
+ .card{background:var(--warm);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px var(--shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;height:100%}
+    .card:hover{transform:translateY(-7px);box-shadow:0 16px 42px var(--shadow)}
+    .img-wrap{position:relative;height:196px;overflow:hidden;display:block}
+    .img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .card:hover .img{transform:scale(1.06)}
+    .cat{position:absolute;top:12px;left:12px;background:rgba(253,246,236,.93);color:var(--brown);padding:3px 10px;border-radius:14px;font-size:.72rem;font-weight:600;text-transform:uppercase;border:1px solid var(--border)}
+    .body{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
+    .name{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--brown)}
+    .name:hover{color:var(--rose-d)}
+    .desc{font-size:.81rem;color:var(--muted);line-height:1.6;flex:1}
+    .foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+    .price{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:700;color:var(--rose-d)}

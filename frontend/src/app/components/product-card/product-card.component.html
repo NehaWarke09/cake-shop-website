@@ -1,0 +1,16 @@
+ <div class="card">
+    <a [routerLink]="['/cakes',product.id]" class="img-wrap">
+      <img [src]="product.image_url||ph" [alt]="product.name" class="img" (error)="onErr($event)"/>
+      <span class="cat">{{product.category}}</span>
+    </a>
+    <div class="body">
+      <a [routerLink]="['/cakes',product.id]" class="name">{{product.name}}</a>
+<p class="desc">
+  {{ (product.description || '').slice(0,85) }}
+  {{ (product.description || '').length > 85 ? '...' : '' }}
+</p>      <div class="foot">
+        <span class="price">₹{{product.price|number:'1.2-2'}}</span>
+        <button class="btn btn-primary btn-sm" (click)="add.emit(product)">Add to Cart</button>
+      </div>
+    </div>
+  </div>

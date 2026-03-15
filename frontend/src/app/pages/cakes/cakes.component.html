@@ -1,0 +1,30 @@
+ <div class="page-wrap">
+    <div class="container">
+      <div class="section-header" style="padding-top:8px">
+        <span class="section-tag">Our Menu</span>
+        <h1 style="font-size:2.2rem">All Our Cakes</h1>
+        <div class="divider"></div>
+      </div>
+      <div class="filters">
+        <div class="sw"><span class="si">🔍</span>
+          <input class="sin" type="text" placeholder="Search cakes..." [(ngModel)]="q" (ngModelChange)="filter()"/>
+        </div>
+        <div class="cats">
+          @for(c of cats;track c){
+            <button class="cbtn" [class.active]="cat===c" (click)="selectCat(c)">{{c}}</button>
+          }
+        </div>
+      </div>
+      @if(!loading){<div class="ri">Showing <strong>{{filtered().length}}</strong> of {{all.length}} cakes</div>}
+      @if(loading){<div class="spinner"></div>}
+      @else if(filtered().length===0){
+        <div class="empty-state"><span class="icon">🔍</span><h3>No cakes found</h3><p>Try adjusting your search</p>
+          <button class="btn btn-outline" (click)="clear()">Clear Filters</button>
+        </div>
+      } @else {
+        <div class="product-grid fade-in">
+          @for(p of filtered();track p.id){<app-product-card [product]="p" (add)="onAdd($event)"/>}
+        </div>
+      }
+    </div>
+  </div>
